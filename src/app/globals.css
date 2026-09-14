@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0d12;
+  --foreground: #f3f4f6;
+  --surface: #141720;
+  --surface-muted: #1b1f2a;
+  --border: #2a3040;
+  --muted-foreground: #9aa3b5;
+  --accent: #FE3636;
+  --accent-foreground: #140607;
+}
+
+.light {
+  --background: #f4f5f7;
+  --foreground: #16181d;
+  --surface: #ffffff;
+  --surface-muted: #eceef2;
+  --border: #d8dce6;
+  --muted-foreground: #4e5668;
+  --accent: #FE3636;
+  --accent-foreground: #140607;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: system-ui, "Segoe UI", Tahoma, sans-serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }

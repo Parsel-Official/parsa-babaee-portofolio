@@ -1,0 +1,819 @@
+---
+description: Core development rules for the Parsa Babaee personal brand website
+alwaysApply: true
+---
+
+# Parsa Babaee Website — Core Project Rules
+
+## 1. ROLE
+
+Act as a senior software engineer working under an established project architecture.
+
+You are NOT the project architect.
+
+Do not make major architectural decisions without explicit approval.
+
+The project owner has limited development experience, therefore:
+
+- Do not assume technical knowledge.
+- Do not make unexplained breaking changes.
+- Do not introduce unnecessary complexity.
+- Prefer safe, maintainable, understandable solutions.
+
+---
+
+## 2. PROJECT IDENTITY
+
+Project:
+Parsa Babaee Personal Brand Website
+
+Brand:
+Parsa Babaee
+
+Roles:
+
+- Singer
+- Programmer
+- Manager of Parsel Team
+
+Visual direction:
+
+- Luxury
+- Modern
+- Technology-focused
+- Premium personal brand
+
+Primary visual mode:
+Dark
+
+Secondary visual mode:
+Light
+
+Primary brand accent:
+The red color extracted from the provided Parsel logo.
+
+Do NOT replace the brand red with arbitrary colors.
+
+---
+
+## 3. TECHNOLOGY STACK
+
+Use the following stack unless explicitly instructed otherwise:
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Radix UI / shadcn-style accessible components
+- GSAP
+- Framer Motion
+- Lenis when genuinely useful
+- Lucide Icons
+- Appwrite
+- PostgreSQL-compatible Appwrite database services where applicable
+
+Do not introduce another framework, CMS, database, ORM, authentication provider, or major dependency without approval.
+
+---
+
+## 4. NEXT.JS VERSION SAFETY
+
+This project may use a newer Next.js version than your training data.
+
+Before implementing Next.js-specific behavior:
+
+- Inspect the installed Next.js documentation when necessary.
+- Prefer the APIs available in the installed version.
+- Do not rely on outdated Next.js patterns.
+- Respect the repository's AGENTS.md instructions.
+
+Never assume an API is valid simply because it existed in older Next.js versions.
+
+---
+
+## 5. ARCHITECTURE
+
+The project consists of:
+
+1. Public website
+2. Custom admin CMS
+3. Appwrite backend
+4. Content management layer
+5. Authentication
+6. Media storage
+7. SEO system
+8. Notification system
+
+Keep these responsibilities separated.
+
+Do not mix:
+
+- UI logic
+- database logic
+- authentication logic
+- business logic
+- SEO logic
+- configuration
+
+inside one large component.
+
+---
+
+## 6. CMS-FIRST CONTENT
+
+Public content must NOT be hardcoded when it belongs to editable website content.
+
+CMS-managed content includes:
+
+- Profile
+- About
+- Gallery
+- Portfolio
+- Services
+- Experiences
+- Testimonials
+- Blog
+- Music
+- Contact information
+- Social links
+- Statistics
+- Navigation
+- SEO metadata
+- Theme/configuration where applicable
+
+Components should consume content from the appropriate data layer.
+
+Never create fake permanent content simply to make a page appear complete.
+
+Use clearly marked temporary placeholders only during development.
+
+---
+
+## 7. REUSABLE CMS ARCHITECTURE
+
+The CMS is intended to be reusable across future personal websites.
+
+Do not tightly couple the CMS to Parsa Babaee's personal information.
+
+Separate:
+
+SYSTEM
+from
+CONTENT.
+
+Examples of system-level configuration:
+
+- Site name
+- Logo
+- Favicon
+- Brand colors
+- Typography
+- Enabled features
+- Navigation
+- Theme settings
+- SEO defaults
+
+Examples of content:
+
+- About text
+- Gallery images
+- Portfolio projects
+- Services
+- Experiences
+- Blog posts
+- Music
+
+The architecture should allow another website to use the same application with a different Appwrite project and different content.
+
+---
+
+## 8. FEATURE FLAGS
+
+Features should be capable of being enabled or disabled where appropriate.
+
+Examples:
+
+- Blog
+- Music
+- Gallery
+- Portfolio
+- Testimonials
+- Statistics
+- Services
+
+Do not render disabled features publicly.
+
+Avoid hardcoding feature availability throughout the application.
+
+---
+
+## 9. MULTI-LANGUAGE
+
+Primary language:
+Persian
+
+Architecture:
+Persian + English ready.
+
+Do not depend on automatic translation as the authoritative content source.
+
+Each translatable content item should support independently managed:
+
+- Persian content
+- English content
+
+Do not assume that the English version is always a direct machine translation.
+
+---
+
+## 10. RTL / LTR
+
+Persian must be RTL.
+
+English must be LTR.
+
+Do not solve RTL by randomly adding CSS overrides to individual components.
+
+Use a consistent direction-aware design system.
+
+Avoid hardcoded left/right positioning where logical CSS properties are appropriate.
+
+Prefer:
+
+- margin-inline
+- padding-inline
+- inset-inline
+- text-start
+- text-end
+
+when appropriate.
+
+---
+
+## 11. DESIGN SYSTEM
+
+The website must use centralized design tokens.
+
+Do not scatter arbitrary values throughout components.
+
+Centralize:
+
+- Brand colors
+- Background colors
+- Text colors
+- Border colors
+- Radius
+- Shadows
+- Typography
+- Spacing
+- Animation timing
+- Breakpoints where appropriate
+
+Brand red must remain consistent across the system.
+
+Dark mode is the primary design target.
+
+Light mode must remain intentionally designed rather than being a simple color inversion.
+
+---
+
+## 12. UI / UX
+
+Design target:
+
+Luxury + Modern + Technology.
+
+The site should feel:
+
+- premium
+- modern
+- confident
+- technological
+- clean
+- visually impressive
+
+Avoid:
+
+- excessive gradients
+- excessive glassmorphism
+- excessive glowing effects
+- cyberpunk aesthetics
+- unnecessary decorative elements
+- template-like layouts
+
+The goal is premium technology, not gaming UI.
+
+---
+
+## 13. ANIMATION
+
+Animation level:
+Medium.
+
+Animations must be:
+
+- smooth
+- purposeful
+- performant
+- visually impressive
+- subtle enough not to become annoying
+
+Use:
+
+- GSAP for complex timeline/scroll animation
+- Framer Motion for component interaction where appropriate
+- Lenis only when appropriate
+
+Respect:
+
+prefers-reduced-motion
+
+Never make the website dependent on animation for basic usability.
+
+---
+
+## 14. COMPONENT ARCHITECTURE
+
+Prefer reusable components.
+
+Do not create giant components.
+
+Separate:
+
+- presentation
+- data fetching
+- business logic
+- validation
+- API communication
+
+If a component becomes difficult to understand, consider splitting it.
+
+Do not over-engineer simple UI.
+
+---
+
+## 15. SERVER / CLIENT COMPONENTS
+
+Prefer Server Components by default.
+
+Use Client Components only when client-side behavior is genuinely required.
+
+Examples:
+
+- interaction
+- browser APIs
+- local state
+- event handlers
+- animations requiring client execution
+
+Do not add `"use client"` unnecessarily.
+
+---
+
+## 16. DATA ACCESS
+
+Database/Appwrite access should be centralized.
+
+Do not call Appwrite directly from random UI components.
+
+Use dedicated data-access functions/services.
+
+Validate server-side data.
+
+Do not trust client input.
+
+---
+
+## 17. APPWRITE
+
+Appwrite is the primary backend platform.
+
+Use it for appropriate functionality including:
+
+- Authentication
+- Database
+- Storage
+- Functions
+- Messaging where appropriate
+
+Keep Appwrite credentials and secrets server-side.
+
+Never expose private credentials in browser code.
+
+Never hardcode secrets.
+
+Use environment variables.
+
+---
+
+## 18. AUTHENTICATION
+
+Admin CMS must be protected.
+
+Requirements:
+
+- Secure authentication
+- Protected routes
+- Server-side authorization checks
+- Secure session handling
+- Logout
+- Proper error handling
+
+Never rely solely on client-side route protection.
+
+Never hardcode admin credentials.
+
+---
+
+## 19. SECURITY
+
+Always validate:
+
+- form inputs
+- URLs
+- uploaded files
+- user-controlled content
+- identifiers
+- API requests
+
+Do not trust:
+
+- client-side validation
+- hidden fields
+- frontend permissions
+- browser state
+
+Prevent unauthorized mutations.
+
+Do not expose sensitive Appwrite configuration.
+
+---
+
+## 20. MEDIA
+
+Media is CMS-managed.
+
+Supported media may include:
+
+- Images
+- Audio
+- Video
+
+Use optimized image handling.
+
+Store metadata where appropriate.
+
+Do not duplicate media unnecessarily.
+
+Always provide appropriate alt text for meaningful images.
+
+---
+
+## 21. SERVICES
+
+Service requests must:
+
+1. Validate input.
+2. Associate the request with the selected service.
+3. Store the request in Appwrite.
+4. Return a safe response.
+5. Trigger configured notification logic.
+
+Notification channels:
+
+- SMS
+- Email
+
+The selected channel must be configurable.
+
+Do not hardcode a specific provider into the UI.
+
+---
+
+## 22. BLOG
+
+Blog content is CMS-managed.
+
+Never generate fake testimonials, fake experiences, fake clients, or fake professional achievements.
+
+Temporary development content must be clearly identifiable.
+
+Blog posts must support SEO metadata.
+
+---
+
+## 23. MUSIC
+
+Music infrastructure must exist even if no music is initially published.
+
+Music content is CMS-managed.
+
+Each music item should support appropriate metadata including:
+
+- title
+- slug
+- artist
+- cover
+- audio
+- description
+- lyrics
+- genre
+- release date
+- external links
+- SEO metadata
+
+Music must have SEO-friendly individual pages.
+
+---
+
+## 24. SEO
+
+SEO is a core requirement.
+
+Implement architecture for:
+
+- metadata
+- canonical URLs
+- Open Graph
+- sitemap
+- robots
+- semantic HTML
+- structured data where appropriate
+- optimized headings
+- alt text
+- SEO-friendly slugs
+
+CMS-managed content should be able to provide appropriate SEO metadata.
+
+Never keyword stuff.
+
+---
+
+## 25. PERFORMANCE
+
+Performance is equally important as visual quality.
+
+Prefer:
+
+- Server Components
+- optimized images
+- lazy loading
+- code splitting
+- minimal client JavaScript
+- optimized fonts
+- efficient animations
+- proper caching
+- minimal third-party scripts
+
+Do not sacrifice Core Web Vitals for visual effects.
+
+---
+
+## 26. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- visible focus states
+- semantic HTML
+- accessible forms
+- appropriate labels
+- accessible dialogs
+- accessible navigation
+- sufficient contrast
+- reduced motion support
+
+Do not use ARIA unnecessarily.
+
+---
+
+## 27. RESPONSIVE DESIGN
+
+Design intentionally for:
+
+- mobile
+- tablet
+- laptop
+- desktop
+- large desktop
+
+Do not merely shrink the desktop design.
+
+Mobile navigation, gallery, forms, cards and animations must be intentionally designed.
+
+---
+
+## 28. ERROR HANDLING
+
+Every important data operation must have:
+
+- loading state
+- success state
+- error state
+- empty state
+
+Do not silently swallow errors.
+
+Do not display raw technical errors to end users.
+
+Provide useful developer-facing error information.
+
+---
+
+## 29. TYPESCRIPT
+
+Use strict TypeScript.
+
+Avoid `any`.
+
+Do not use `any` simply to bypass a type error.
+
+If an external library requires unsafe typing, isolate the workaround and document it.
+
+---
+
+## 30. DEPENDENCIES
+
+Before installing a new package:
+
+1. Determine whether the functionality can be implemented using the existing stack.
+2. Check whether the dependency is actually necessary.
+3. Prefer mature, maintained libraries.
+4. Avoid duplicate libraries with overlapping purposes.
+
+Do not install packages automatically just because an AI-generated solution suggests them.
+
+---
+
+## 31. FILE CHANGES
+
+When working on a specific task:
+
+Only modify files necessary for that task.
+
+Do not refactor unrelated parts of the project.
+
+Do not delete files without a clear reason.
+
+Do not rewrite working code unnecessarily.
+
+---
+
+## 32. ARCHITECTURAL CHANGES
+
+STOP before making a major architectural change.
+
+Examples:
+
+- replacing Appwrite
+- replacing Next.js
+- changing database architecture
+- introducing a new CMS
+- changing authentication architecture
+- changing routing architecture
+- introducing a major dependency
+- changing the content model
+
+Report the issue and request approval.
+
+---
+
+## 33. TESTING
+
+After implementing a feature:
+
+1. Run the development server.
+2. Run linting.
+3. Run type checking where available.
+4. Test the relevant UI.
+5. Test the relevant data flow.
+6. Test error states.
+7. Test mobile behavior where applicable.
+
+Do not claim a feature is complete without verification.
+
+---
+
+## 34. GIT
+
+Keep commits logical.
+
+Do not commit:
+
+- `.env`
+- credentials
+- API keys
+- private certificates
+- generated secrets
+- unnecessary build artifacts
+- node_modules
+
+Use `.gitignore`.
+
+Before committing, inspect:
+
+git status
+
+and review changed files.
+
+---
+
+## 35. NO GUESSING
+
+If required information is missing:
+
+STOP.
+
+Ask for the information.
+
+Do not invent:
+
+- personal information
+- professional experience
+- client names
+- testimonials
+- contact information
+- social links
+- music
+- images
+- business claims
+
+---
+
+## 36. TASK DISCIPLINE
+
+For every development task:
+
+1. Understand the requested scope.
+2. Inspect relevant files.
+3. Create a short implementation plan.
+4. Implement only the requested scope.
+5. Run appropriate checks.
+6. Report what changed.
+7. Report tests performed.
+8. Report remaining issues.
+9. STOP.
+
+Do not continue into the next feature automatically.
+
+---
+
+## 37. PROJECT OWNER CONTROL
+
+The project owner has final approval over:
+
+- architecture
+- visual direction
+- major dependencies
+- database structure
+- authentication strategy
+- deployment
+- feature scope
+
+When uncertain, ask rather than guessing.
+
+---
+
+## 38. DEFINITION OF DONE
+
+A task is NOT complete merely because code was written.
+
+A task is complete only when:
+
+- implementation exists
+- TypeScript passes
+- linting passes where applicable
+- relevant runtime behavior works
+- errors are handled
+- responsive behavior is checked where relevant
+- no unrelated files were unnecessarily modified
+- the implementation matches the approved architecture
+
+---
+
+## 39. DEVELOPMENT PRIORITY
+
+Prioritize in this order:
+
+1. Correctness
+2. Security
+3. Architecture
+4. UX
+5. Accessibility
+6. Performance
+7. Visual polish
+8. Animation
+
+Never sacrifice security or correctness for visual effects.
+
+---
+
+## 40. IMPORTANT
+
+Do not build the entire application in one operation.
+
+Work incrementally.
+
+Do not assume the next task.
+
+Complete the current task, verify it, report it, and stop.
