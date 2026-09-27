@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteMain } from "@/components/layout/site-main";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 
 export const metadata: Metadata = {
   title: "پارسا بابایی | Parsa Babaee",
@@ -13,10 +14,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
-        <SiteHeader />
-        <SiteMain>{children}</SiteMain>
-        <SiteFooter />
-      </body>
+  <ThemeProvider>
+    <SiteHeader />
+    <SiteMain>{children}</SiteMain>
+    <SiteFooter />
+  </ThemeProvider>
+</body>
     </html>
   );
 }
