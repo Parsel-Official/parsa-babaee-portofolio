@@ -12,6 +12,7 @@ const navigationItems = [
   { label: "خدمات", href: "#services" },
   { label: "تجربه‌ها", href: "#experience" },
   { label: "تماس", href: "#contact" },
+  { label: "گالری", href: "#gallery" },
 ];
 
 export function SiteHeader() {

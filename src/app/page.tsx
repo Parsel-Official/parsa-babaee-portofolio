@@ -1,9 +1,26 @@
-export default function Home() {
+import { About } from "@/components/sections/about";
+import { Contact } from "@/components/sections/contact";
+import { Experiences } from "@/components/sections/experiences";
+import { Gallery } from "@/components/sections/gallery";
+import { Hero } from "@/components/sections/hero";
+import { Portfolio } from "@/components/sections/portfolio";
+import { Services } from "@/components/sections/services";
+import { Testimonials } from "@/components/sections/testimonials";
+import { getSiteSettings } from "@/lib/appwrite/cms";
+
+export default async function Home() {
+  const settings = await getSiteSettings();
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center px-6 py-16">
-      <p className="max-w-md text-center text-sm leading-7 text-muted-foreground">
-        صفحه اصلی در مراحل بعدی ساخته می‌شود.
-      </p>
-    </main>
+    <>
+      <Hero title={settings?.site_name_fa ?? "Parsa Babaee"} />
+      <Gallery />
+      <About />
+      <Portfolio />
+      <Services />
+      <Experiences />
+      <Testimonials />
+      <Contact />
+    </>
   );
 }
